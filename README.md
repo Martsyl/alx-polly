@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ALX Polling App
+
+A modern polling application built with Next.js, TypeScript, and Shadcn UI components.
+
+## Features
+
+- **User Authentication**: Login and registration system
+- **Poll Creation**: Create polls with multiple options and voting rules
+- **Poll Voting**: Vote on polls with real-time updates
+- **Responsive Design**: Modern UI that works on all devices
+- **TypeScript**: Full type safety throughout the application
+
+## Project Structure
+
+```
+app/
+├── (auth)/                    # Authentication pages (route groups)
+│   ├── login/
+│   │   └── page.tsx          # Login page
+│   └── register/
+│       └── page.tsx          # Registration page
+├── (dashboard)/              # Dashboard pages (route groups)
+│   └── ...                   # Future dashboard pages
+├── api/                      # API routes
+│   ├── auth/
+│   │   ├── login/
+│   │   │   └── route.ts      # Login API endpoint
+│   │   └── register/
+│   │       └── route.ts      # Registration API endpoint
+│   └── polls/
+│       ├── route.ts          # Polls list/create API
+│       └── [id]/
+│           └── route.ts      # Individual poll API
+├── components/               # Reusable components
+│   ├── ui/                   # Shadcn UI components
+│   │   ├── button.tsx        # Button component
+│   │   ├── card.tsx          # Card components
+│   │   ├── input.tsx         # Input component
+│   │   └── label.tsx         # Label component
+│   ├── auth/                 # Authentication components
+│   │   ├── login-form.tsx    # Login form component
+│   │   └── register-form.tsx # Registration form component
+│   └── polls/                # Poll-related components
+│       ├── create-poll-form.tsx # Poll creation form
+│       └── poll-card.tsx     # Individual poll display
+├── hooks/                    # Custom React hooks
+│   ├── use-polls.ts          # Polls data management
+│   └── use-poll.ts           # Individual poll management
+├── lib/                      # Utility functions
+│   └── utils.ts              # Common utilities
+├── polls/                    # Poll pages
+│   ├── page.tsx              # Polls listing page
+│   ├── create/
+│   │   └── page.tsx          # Create poll page
+│   └── [id]/
+│       └── page.tsx          # Individual poll page
+├── types/                    # TypeScript type definitions
+│   └── index.ts              # App-wide types
+├── globals.css               # Global styles
+├── layout.tsx                # Root layout
+└── page.tsx                  # Homepage
+```
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies** (when PowerShell execution policy allows):
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Open your browser** and navigate to `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key Components
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Authentication
+- `LoginForm`: Handles user login with email/password
+- `RegisterForm`: Handles user registration with validation
+- API routes for authentication (currently placeholder implementations)
 
-## Learn More
+### Polls
+- `CreatePollForm`: Form for creating new polls with dynamic options
+- `PollCard`: Displays individual polls with voting functionality
+- API routes for poll CRUD operations (currently placeholder implementations)
 
-To learn more about Next.js, take a look at the following resources:
+### UI Components
+- Built using Shadcn UI patterns with Tailwind CSS
+- Responsive design with modern styling
+- Accessible components with proper ARIA labels
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Next Steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Database Integration**: Set up Prisma with a database
+2. **Authentication**: Implement NextAuth.js for proper user authentication
+3. **Real-time Updates**: Add WebSocket support for live poll updates
+4. **User Dashboard**: Create a dashboard for managing user's polls
+5. **Advanced Features**: Add poll expiration, sharing, and analytics
 
-## Deploy on Vercel
+## Technologies Used
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Next.js 15**: React framework with App Router
+- **TypeScript**: Type-safe JavaScript
+- **Tailwind CSS**: Utility-first CSS framework
+- **Shadcn UI**: Modern component library
+- **Radix UI**: Accessible component primitives
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development Notes
+
+- All API routes currently return mock data
+- Authentication is placeholder implementation
+- Database integration is planned but not yet implemented
+- Components are fully functional with mock data
+- TypeScript types are comprehensive and well-defined
